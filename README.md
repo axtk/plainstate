@@ -9,7 +9,7 @@ This library's core vanilla TS/JS exports:
 
 `Route` is a variety of `State`, with its data being the URL. Its purpose is interaction with the URL in a SPA fashion, without full-page reloads, via a `window.location`-like API.
 
-The library's exports include a couple of intermediary objects and maintain the following relations:
+Alongside these core exports, the library exposes a few intermediary objects, all forming the following relation tree:
 
 ```
 EventEmitter
