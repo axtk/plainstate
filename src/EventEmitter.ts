@@ -1,6 +1,23 @@
 import type { EventCallback } from "./types/EventCallback.ts";
 import type { EventCallbackMap } from "./types/EventCallbackMap.ts";
 
+/**
+ * `EventEmitter` allows to register event handlers and to emit events in order
+ * to invoke the registered handlers.
+ *
+ * @example
+ * ```
+ * let e = new EventEmitter();
+ * 
+ * // Subscribe to an event and add an event handler.
+ * e.on("act", () => {
+ *   console.log("A custom event handler has been called.");
+ * });
+ * 
+ * // Emit an event to invoke handlers of this event.
+ * e.emit("act");
+ * ```
+ */
 export class EventEmitter<
   P extends Record<string, unknown> = Record<string, void>,
 > {
@@ -54,15 +71,29 @@ export class EventEmitter<
 
     return true;
   }
+  /**
+   * Tells whether the instance is active and is allowed to invoke its
+   * registered event handlers.
+   */
   get active() {
     return this._active;
   }
+  /**
+   * Activates an inactive instance allowing it to invoke its registered event
+   * handlers and emits a `"start"` event. Does nothing if the instance is
+   * already active.
+   */
   start() {
     if (!this._active) {
       this._active = true;
       this.emit("start");
     }
   }
+  /**
+   * Deactivates an active instance preventing it from invoking its registered
+   * event handlers and emits a `"stop"` event. Does nothing if the instance is
+   * already inactive.
+   */
   stop() {
     if (this._active) {
       this._active = false;
