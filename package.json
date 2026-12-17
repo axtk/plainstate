@@ -1,5 +1,5 @@
 {
-  "name": "stategear",
+  "name": "plainstate",
   "version": "0.8.0",
   "description": "Vanilla TS/JS shared state management and routing",
   "main": "./dist/index.cjs",
@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/axtk/stategear.git"
+    "url": "git+https://github.com/axtk/plainstate.git"
   },
   "keywords": [
     "state",
