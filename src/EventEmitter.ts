@@ -8,12 +8,12 @@ import type { EventCallbackMap } from "./types/EventCallbackMap.ts";
  * @example
  * ```
  * let e = new EventEmitter();
- * 
+ *
  * // Subscribe to an event and add an event handler.
  * e.on("act", () => {
  *   console.log("A custom event handler has been called.");
  * });
- * 
+ *
  * // Emit an event to invoke handlers of this event.
  * e.emit("act");
  * ```
