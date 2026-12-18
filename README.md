@@ -56,6 +56,8 @@ A `"set"` event callback is called each time the state value changes and immedia
 
 &#x2BC8; [Live demo: Shared form input state](https://codesandbox.io/p/sandbox/4q7f99?file=%252Fsrc%252Findex.ts)
 
+Inside event handlers, read the current and previous state values via the `{ current, previous }` properties of the handler's parameter. Elsewhere, read the current value with the state's `getValue()` method, as in `counterState.getValue()`.
+
 With TypeScript, the value type of a `State` instance is inferred from its initial value, or it can be explicitly specified with a generic type as `new State<T>(value)`.
 
 ## PersistentState
@@ -186,11 +188,11 @@ Use the typed schema-based URLs and URL patterns to enable type-safe routing:
 
 ```js
 // With the URL builder `url()` as defined above
-route.href = url("/intro").href;
-// Navigates to "/intro"
+route.href = url("/").href;
+// Navigates to "/"
 
-route.href = url("/sections/:id").compile({ params: { id: 10 } });
-//                                          ^ { id: number }
+route.href = url("/sections/:id", { params: { id: 10 } }).href;
+//                                            ^ { id: number }
 // Navigates to "/sections/10"
 
 document.querySelector("h1").textContent = route.at(
@@ -202,6 +204,18 @@ document.querySelector("h1").textContent = route.at(
 ```
 
 &#x2BC8; [Live demo: Type-safe routing](https://codesandbox.io/p/sandbox/qg7qg3?file=%2Fsrc%2Findex.ts)
+
+The following expressions result in the equivalent output:
+
+```ts
+// All return "/sections/10"
+url("/sections/:id", { params: { id: 10 } }).href;
+url("/sections/:id", { params: { id: 10 } }).toString();
+String(url("/sections/:id", { params: { id: 10 } }));
+url("/sections/:id").compile({ params: { id: 10 } });
+```
+
+Stick to first pattern, unless the particular use case can benefit from another form.
 
 ### SPA links
 
@@ -221,7 +235,7 @@ Tweak the links' navigation behavior by adding a relevant combination of `href`,
 <a href="/intro" data-id="header-intro-link">Intro</a>
 ```
 
-Links covered by `route.observe(container, selector?)` also automatically receive the `data-active="true"` attribute whenever their `href` attribute matches the current URL, which can be used for additional styling. If links are added to the DOM asynchronously, call `route.emit("ready")` when the rendering is complete to mark active links.
+Links covered by `route.observe(container, selector?)` also automatically receive the `data-active="true"` attribute whenever their `href` attribute matches the current URL, which can be used for additional styling. If links are added to the DOM asynchronously, call `route.emit("ready")` when the rendering is complete to mark active links. By default, the `"ready"` event is automatically emitted at the initial render and on subsequent URL changes (after the `"navigationcomplete"` event, if the navigation completes uninterrupted by routing middleware discussed below).
 
 &#x2BC8; [Live demo: URL-based rendering, SPA links](https://codesandbox.io/p/sandbox/kt6m5l?file=%252Fsrc%252Findex.ts)
 
@@ -251,6 +265,8 @@ route.on("navigationstart", ({ href }) => {
 The object received by the event handlers as a parameter has the shape of the [navigation options](#navigation-options) outlined above.
 
 Effectively, the navigation event handlers act like routing middleware.
+
+By default, handlers of both the `"navigationstart"` and `"navigationcomplete"` events are immediately called when added to a `Route` instance in order to apply the routing middleware to the initial render. To opt out from the immediate call, pass `false` as the third parameter of `.on()`.
 
 &#x2BC8; [Live demo: Routing middleware](https://codesandbox.io/p/sandbox/rpl3gh?file=%252Fsrc%252Findex.ts)
 
