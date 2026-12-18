@@ -1,6 +1,6 @@
 {
   "name": "plainstate",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Vanilla TS/JS shared state management and routing",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
