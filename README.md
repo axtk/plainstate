@@ -52,13 +52,13 @@ counterState.on("set", ({ current }) => {
 
 In this example, a button changes a counter value and an `<output>` element shows the updating value. Both elements are decoupled from each other: they are only aware of the shared counter state, but not of each other.
 
-A `"set"` event callback is called each time the state value changes and immediately when the callback is added. Subscribe to the `"update"` event to have the callback respond only to the subsequent state changes without the immediate invocation.
+⬥ A `"set"` event callback is called each time the state value changes and immediately when the callback is added. Subscribe to the `"update"` event to have the callback respond only to the subsequent state changes without the immediate invocation.
 
 &#x2BC8; [Live demo: Shared form input state](https://codesandbox.io/p/sandbox/4q7f99?file=%252Fsrc%252Findex.ts)
 
-Inside event handlers, read the current and previous state values via the `{ current, previous }` properties of the handler's parameter. Elsewhere, read the current value with the state's `getValue()` method, as in `counterState.getValue()`.
+⬥ Inside event handlers, read the current and previous state values via the `{ current, previous }` properties of the handler's parameter. Elsewhere, read the current value with the state's `.getValue()` method.
 
-With TypeScript, the value type of a `State` instance is inferred from its initial value, or it can be explicitly specified with a generic type as `new State<T>(value)`.
+⬥ With TypeScript, the value type of a `State` instance is inferred from its initial value, or it can be explicitly specified with a generic type as `new State<T>(value)`.
 
 ## PersistentState
 
@@ -84,9 +84,9 @@ With TypeScript, the value type of a `State` instance is inferred from its initi
   });
 ```
 
-By default, `PersistentState` stores its data at the specified `key` in `localStorage` and transforms the data with `JSON.stringify()` and `JSON.parse()`. Switch to `sessionStorage` by setting `options.session` to `true` in `new PersistentState(value, options)`. Set custom `serialize()` and `deserialize()` in `options` to override the default data transforms. Alternatively, use custom `{ read(), write()? }` as `options` to set up custom interaction with an external storage.
+⬥ By default, `PersistentState` stores its data at the specified `key` in `localStorage` and transforms the data with `JSON.stringify()` and `JSON.parse()`. Switch to `sessionStorage` by setting `options.session` to `true` in `new PersistentState(value, options)`. Set custom `serialize()` and `deserialize()` in `options` to override the default data transforms. Alternatively, use custom `{ read(), write()? }` as `options` to set up custom interaction with an external storage.
 
-Instances of `PersistentState` automatically sync their values with the browser storage when created and updated. At other times, call `.emit("sync")` on a `PersistentState` instance to sync its value from the browser storage when needed.
+⬥ Instances of `PersistentState` automatically sync their values with the browser storage when created and updated. At other times, call `.emit("sync")` on a `PersistentState` instance to sync its value from the browser storage when needed.
 
 ## Route
 
@@ -102,10 +102,15 @@ const route = new Route();
 
 Navigate to other URLs in a SPA fashion similarly to the browser APIs:
 
-```js
-route.href = "/intro";
-route.assign("/intro");
-route.replace("/intro");
+```diff
+- window.location.href = "/intro";
++ route.href = "/intro";
+
+- window.location.assign("/intro");
++ route.assign("/intro");
+
+- window.location.replace("/intro");
++ route.replace("/intro");
 ```
 
 Or in a more fine-grained fashion:
@@ -205,7 +210,7 @@ document.querySelector("h1").textContent = route.at(
 
 &#x2BC8; [Live demo: Type-safe routing](https://codesandbox.io/p/sandbox/qg7qg3?file=%2Fsrc%2Findex.ts)
 
-The following expressions result in the equivalent output:
+⬥ The following expressions result in the equivalent output:
 
 ```ts
 // All return "/sections/10"
@@ -225,7 +230,7 @@ Enable SPA navigation with regular HTML links inside a specified container (or t
 route.observe(document);
 ```
 
-Tweak the links' navigation behavior by adding a relevant combination of `href`, `target`, and `data-` attributes corresponding to the [navigation options](#navigation-options) outlined above:
+⬥ Tweak the links' navigation behavior by adding a relevant combination of `href`, `target`, and `data-` attributes corresponding to the [navigation options](#navigation-options) outlined above:
 
 ```html
 <a href="/intro">Intro</a>
@@ -235,7 +240,7 @@ Tweak the links' navigation behavior by adding a relevant combination of `href`,
 <a href="/intro" data-id="header-intro-link">Intro</a>
 ```
 
-Links covered by `route.observe(container, selector?)` also automatically receive the `data-active="true"` attribute whenever their `href` attribute matches the current URL, which can be used for additional styling. If links are added to the DOM asynchronously, call `route.emit("ready")` when the rendering is complete to mark active links. By default, the `"ready"` event is automatically emitted at the initial render and on subsequent URL changes (after the `"navigationcomplete"` event, if the navigation completes uninterrupted by routing middleware discussed below).
+⬥ Links covered by `route.observe(container, selector?)` also automatically receive the `data-active="true"` attribute whenever their `href` attribute matches the current URL, which can be used for additional styling. If links are added to the DOM asynchronously, call `route.emit("ready")` when the rendering is complete to mark active links. By default, the `"ready"` event is automatically emitted at the initial render and on subsequent URL changes (after the `"navigationcomplete"` event, if the navigation completes uninterrupted by routing middleware discussed below).
 
 &#x2BC8; [Live demo: URL-based rendering, SPA links](https://codesandbox.io/p/sandbox/kt6m5l?file=%252Fsrc%252Findex.ts)
 
@@ -266,7 +271,7 @@ The object received by the event handlers as a parameter has the shape of the [n
 
 Effectively, the navigation event handlers act like routing middleware.
 
-By default, handlers of both the `"navigationstart"` and `"navigationcomplete"` events are immediately called when added to a `Route` instance in order to apply the routing middleware to the initial render. To opt out from the immediate call, pass `false` as the third parameter of `.on()`.
+⬥ By default, handlers of both the `"navigationstart"` and `"navigationcomplete"` events are immediately called when added to a `Route` instance in order to apply the routing middleware to the initial render. To opt out from the immediate call, pass `false` as the third parameter of `.on()`.
 
 &#x2BC8; [Live demo: Routing middleware](https://codesandbox.io/p/sandbox/rpl3gh?file=%252Fsrc%252Findex.ts)
 
