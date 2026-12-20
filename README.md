@@ -332,6 +332,8 @@ An `ActionStatus` instance allows for subscription to its value changes like any
   }
 ```
 
+&#x2BC8; [Live demo: Async action status](https://codesandbox.io/p/sandbox/d4lrh5?file=%2Fsrc%2Findex.ts)
+
 ⬥ Call `.reset()` on an `ActionStatus` instance to reset its value.
 
 ### Silent pending state
@@ -377,6 +379,10 @@ Routing:
 - [URL-based rendering, SPA links](https://codesandbox.io/p/sandbox/kt6m5l?file=%252Fsrc%252Findex.ts)
 - [Type-safe URL-based rendering](https://codesandbox.io/p/sandbox/qg7qg3?file=%2Fsrc%2Findex.ts)
 - [Routing middleware](https://codesandbox.io/p/sandbox/rpl3gh?file=%252Fsrc%252Findex.ts)
+
+Async state management:
+
+- [Async action status](https://codesandbox.io/p/sandbox/d4lrh5?file=%2Fsrc%2Findex.ts)
 
 Find also the code of these examples in the repo's [`tests`](https://github.com/axtk/plainstate/tree/main/tests) directory.
 
