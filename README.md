@@ -343,10 +343,10 @@ Use case: background actions or optimistic updates.
 Set `{ silent: true }` as the last parameter of the trackable action returned from `withActionStatus` to prevent the `pending` property from switching to `true` in the pending state.
 
 ```js
+//                ↓ `status.pending` remains `false` in the silent mode
 const [fetchList, status] = withActionStatus(async () => {
   /* ... */
 });
-//                ^ `status.pending` remains `false` in the silent mode
 
 fetchList({ silent: true });
 ```
@@ -358,10 +358,10 @@ If the original action passed to `withActionStatus()` has its own parameters, li
 Use case: Avoid flashing a process indicator when the action is likely to complete in a short while by delaying the pending state.
 
 ```js
+//                ↓ `status.pending` remains `false` during the delay
 const [fetchList, status] = withActionStatus(async () => {
   /* ... */
 });
-//                ^ `status.pending` remains `false` during the delay
 
 fetchList({ delay: 500 }); // in milliseconds
 ```
