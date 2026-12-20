@@ -296,7 +296,7 @@ const fetchList = actionStatus.setSource(async () => {
 });
 ```
 
-These two declaration can be merged into one:
+These two declarations can be merged into one:
 
 ```js
 import { withActionStatus } from "plainstate";
