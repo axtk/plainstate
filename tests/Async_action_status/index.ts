@@ -6,19 +6,17 @@ async function renderList() {
   container.innerHTML = "<p>Loading...</p>";
 
   const data = await fetchList();
-  const fragment = document.createDocumentFragment();
+  const ul = document.createElement("ul");
 
   for (const { text, color } of data) {
     const li = document.createElement("li");
     li.style.setProperty("--color", color);
     li.innerHTML = `<span class="badge"></span> ${text}`;
-    fragment.append(li);
+    ul.append(li);
   }
 
-  container.innerHTML = "<ul></ul>";
-
-  const ul = container.querySelector("ul")!;
-  ul.append(fragment);
+  container.innerHTML = "";
+  container.append(ul);
 }
 
 function initList() {
