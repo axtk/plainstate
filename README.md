@@ -326,7 +326,7 @@ An `ActionStatus` instance allows for subscription to its value changes like any
 +   toggleErrorMessage(error);
 + });
 
-  function renderList() {
+  async function renderList() {
     const listData = await fetchList();
     renderListContent(listData);
   }
