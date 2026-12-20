@@ -1,3 +1,4 @@
+export * from "./src/ActionStatus.ts";
 export * from "./src/EventEmitter.ts";
 export * from "./src/isState.ts";
 export * from "./src/PersistentState.ts";
@@ -23,3 +24,4 @@ export * from "./src/utils/getNavigationOptions.ts";
 export * from "./src/utils/isLocationObject.ts";
 export * from "./src/utils/isRouteEvent.ts";
 export * from "./src/utils/matchURL.ts";
+export * from "./src/utils/withActionStatus.ts";

@@ -1,4 +1,4 @@
-import { isState, State } from "../index.ts";
+import { type ActionStatusData, isState, State, withActionStatus } from "../index.ts";
 
 let testIndex = 0;
 
@@ -26,6 +26,8 @@ let unsubscribe = [
     testValue[1] *= current;
   }),
 ];
+
+console.log("State");
 
 assert(isState(state), true);
 assert(isState({}), false);
@@ -58,5 +60,86 @@ assert(state.getValue(), 10);
 assert(testValue[0], 99);
 assert(testValue[1], 150);
 
-console.log();
-console.log("Passed");
+async function delay(dt: number) {
+  return new Promise<void>((r) => setTimeout(r, dt));
+}
+
+function transform({ initial, pending }: ActionStatusData) {
+  return [initial, pending];
+}
+
+let [fetchSquare, squareStatus] = withActionStatus(async (x: number) => {
+  await delay(1000);
+  return x * x;
+});
+
+let statusData = squareStatus.getValue();
+let xsq = -1;
+
+console.log("\nActionStatus: default mode");
+
+assert(transform(statusData), [true, false]);
+
+squareStatus.on("set", ({ current }) => {
+  statusData = current;
+});
+
+fetchSquare(5).then((res) => {
+  xsq = res;
+});
+
+await delay(500);
+assert(transform(statusData), [false, true]);
+assert(xsq, -1);
+
+await delay(550);
+assert(transform(statusData), [false, false]);
+assert(xsq, 25);
+
+console.log("\nActionStatus: delayed");
+
+xsq = -1;
+squareStatus.reset();
+
+assert(transform(statusData), [true, false]);
+
+fetchSquare(5, { delay: 550 }).then((res) => {
+  xsq = res;
+});
+
+await delay(350);
+assert(transform(statusData), [true, false]);
+assert(xsq, -1);
+
+await delay(350);
+assert(transform(statusData), [false, true]);
+assert(xsq, -1);
+
+await delay(350);
+assert(transform(statusData), [false, false]);
+assert(xsq, 25);
+
+console.log("\nActionStatus: silent");
+
+xsq = -1;
+squareStatus.reset();
+
+assert(transform(statusData), [true, false]);
+
+fetchSquare(5, { silent: true }).then((res) => {
+  xsq = res;
+});
+
+await delay(350);
+assert(transform(statusData), [true, false]);
+assert(xsq, -1);
+
+await delay(350);
+assert(transform(statusData), [true, false]);
+assert(xsq, -1);
+
+await delay(350);
+assert(transform(statusData), [false, false]);
+assert(xsq, 25);
+
+console.log("\nPassed");
