@@ -4,10 +4,13 @@ This library's core vanilla TS/JS exports:
 
 - State management: [State](#state) · [PersistentState](#persistentstate)
 - Routing: [Route](#route) [ [SPA navigation](#spa-navigation) · [Navigation options](#navigation-options) · [URL matching](#url-matching) · [Type-safe routes](#type-safe-routes) · [SPA links](#spa-links) · [Routing middleware](#navigation-events-and-middleware) ]
+- Async state management: [ActionStatus](#actionstatus) [ [Silent pending state](#silent-pending-state) · [Delayed pending state](#delayed-pending-state) ]
 
 `State` is a thin data container that allows for data changes and subscriptions to data updates. It plays a central role in general-purpose shared state management, allowing application components to share data without coupling tightly to each other.
 
 `Route` is a variety of `State`, with its data being the URL. Its purpose is interaction with the URL in a SPA fashion, without full-page reloads, via a `window.location`-like API.
+
+`ActionStatus` is another variety of `State` allowing to separate an action's status (whether it's initial, pending, or encountered an error) from the action itself.
 
 Alongside these core exports, the library exposes a few intermediary objects, all forming the following relation tree:
 
@@ -15,8 +18,9 @@ Alongside these core exports, the library exposes a few intermediary objects, al
 EventEmitter
   └─► State
         ├─► PersistentState
-        └─► URLState
-              └─► Route
+        ├─► URLState
+        │     └─► Route
+        └─► ActionStatus
 ```
 
 - `EventEmitter` triggers actions without tightly coupling interacting components
@@ -24,6 +28,7 @@ EventEmitter
 - `PersistentState` is `State` that syncs its data to the browser storage and restores it on page reload
 - `URLState` is `State` that stores the URL and updates it in a SPA fashion
 - `Route` is `URLState` with a `window.location`-like SPA navigation API and a URL matching API
+- `ActionStatus` is `State` representing an action's status (initial, pending, error)
 
 \+ [Annotated live demos](#annotated-live-demos) · [Integrations](#integrations)
 
@@ -275,6 +280,85 @@ Effectively, the navigation event handlers act like routing middleware.
 ⬥ By default, handlers of both the `"navigationstart"` and `"navigationcomplete"` events are immediately called when added to a `Route` instance in order to apply the routing middleware to the initial render. To opt out from the immediate call, pass `false` as the third parameter of `.on()`.
 
 &#x2BC8; [Live demo: Routing middleware](https://codesandbox.io/p/sandbox/rpl3gh?file=%252Fsrc%252Findex.ts)
+
+## ActionStatus
+
+`ActionStatus` is a variety of `State` representing an action's status, whether it's initial, pending, or encountered an error. It allows to separate the status from the action and to subscribe to the action's status without coupling tightly to the code running the action.
+
+```js
+import { ActionStatus } from "plainstate";
+
+const listStatus = new ActionStatus();
+
+const fetchList = actionStatus.setSource(async () => {
+  const res = await fetch("/list");
+  return res.json();
+});
+```
+
+These two declaration can be merged into one:
+
+```js
+import { withActionStatus } from "plainstate";
+
+const [fetchList, listStatus] = withActionStatus(async () => {
+  const res = await fetch("/list");
+  return res.json();
+});
+```
+
+An `ActionStatus` instance allows for subscription to its value changes like any other variety of `State`.
+
+⬥ In the example below, the loading and error state handling works like a decoupled scaffolding to the happy path scenario inside `renderList()`, while this main scenario remains unaffected.
+
+```diff
++ import { withActionStatus } from "plainstate";
+
+- const fetchList = async () => {
++ const [fetchList, listStatus] = withActionStatus(async () => {
+    const res = await fetch("/list");
+    return res.json();
+- };
++ });
+
++ listStatus.on("set", ({ current: { initial, pending, error } }) => {
++   toggleLoadingIndicator(pending);
++   toggleErrorMessage(error);
++ });
+
+  function renderList() {
+    const listData = await fetchList();
+    renderListContent(listData);
+  }
+```
+
+⬥ Call `.reset()` on an `ActionStatus` instance to reset its value.
+
+### Silent pending state
+
+Use case: background actions or optimistic updates.
+
+Set `{ silent: true }` as the last parameter of the trackable action returned from `withActionStatus` to prevent the `pending` property from switching to `true` in the pending state.
+
+```js
+const [fetchList, status] = withActionStatus(async () => {/* ... */});
+//                ^ `status.pending` remains `false` in the silent mode
+
+fetchList({ silent: true });
+```
+
+If the original action passed to `withActionStatus()` has its own parameters, like, for example, `async (options) => {/* ... */}`, the trackable action `fetchList` accepts them all in the same order, too, followed by the optional invocation mode parameter shown above: `fetchList(options, { silent: true })`.
+
+### Delayed pending state
+
+Use case: Avoid flashing a process indicator when the action is likely to complete in a short while by delaying the pending state.
+
+```js
+const [fetchList, status] = withActionStatus(async () => {/* ... */});
+//                ^ `status.pending` remains `false` during the delay
+
+fetchList({ delay: 500 }); // in milliseconds
+```
 
 ## Annotated live demos
 
