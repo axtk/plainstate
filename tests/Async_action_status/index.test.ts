@@ -34,7 +34,7 @@ test.afterAll(() => {
   server.close();
 });
 
-test.only("async action status", async ({ page }) => {
+test("async action status", async ({ page }) => {
   let p = new Playground(page);
 
   await page.goto("/");
