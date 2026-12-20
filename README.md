@@ -336,6 +336,8 @@ An `ActionStatus` instance allows for subscription to its value changes like any
 
 ⬥ Call `.reset()` on an `ActionStatus` instance to reset its value.
 
+⬥ Although the typical use case for `ActionStatus` is tracking the status of an async action, both sync and async actions can be used with `ActionStatus`. With sync actions, the `pending` property of the action status never turns `true`.
+
 ### Silent pending state
 
 Use case: background actions or optimistic updates.
