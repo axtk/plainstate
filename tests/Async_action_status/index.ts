@@ -5,18 +5,22 @@ async function renderList() {
   const container = document.querySelector(".list")!;
   container.innerHTML = "<p>Loading...</p>";
 
-  const data = await fetchList();
-  const ul = document.createElement("ul");
+  try {
+    const data = await fetchList();
+    const ul = document.createElement("ul");
 
-  for (const { text, color } of data) {
-    const li = document.createElement("li");
-    li.style.setProperty("--color", color);
-    li.innerHTML = `<span class="badge"></span> ${text}`;
-    ul.append(li);
+    for (const { text, color } of data) {
+      const li = document.createElement("li");
+      li.style.setProperty("--color", color);
+      li.innerHTML = `<span class="badge"></span> ${text}`;
+      ul.append(li);
+    }
+
+    container.innerHTML = "";
+    container.append(ul);
+  } catch {
+    container.innerHTML = "<p>⚠️ Failed to load items.</p>";
   }
-
-  container.innerHTML = "";
-  container.append(ul);
 }
 
 function initList() {

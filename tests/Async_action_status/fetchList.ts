@@ -29,15 +29,15 @@ function createItems(): Item[] {
   return items;
 }
 
-let failed = false;
-
 export const [fetchList, listStatus] = withActionStatus(async () => {
   // Emulating an async network request
   return new Promise<Item[]>((resolve, reject) => {
     setTimeout(() => {
+      let failed = false;
+
       // Uncomment the following line to make an error
-      // occur once in a several page reloads:
-      // failed = !failed && Math.random() < 0.3;
+      // occur once in a several list reloads:
+      // failed = Math.random() < 0.3;
 
       if (failed) reject("Unavailable");
       else resolve(createItems());
