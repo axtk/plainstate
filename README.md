@@ -133,7 +133,8 @@ The navigation options object accepted by `route.navigate(options)` includes:
 - `spa: "auto" | "off"`, controlling whether the navigation is in the SPA mode:
   - `"auto"` (default): the SPA mode is enabled; if `target` is not empty or `"_self"`, or `href` is not a same-origin URL, it's still a regular URL navigation with a full-page reload;
   - `"off"`: the SPA mode is off, the navigation requires a full-page reload (similarly to the ordinary link navigation);
-- `id`, an optional ID that can be used in navigation handlers to identify a specific navigation.
+- `id`, an optional ID that can be used in navigation handlers to identify a specific navigation;
+- `source`, an underlying event type; by default, `source` is set to `"click"` for SPA link clicks, and `"popstate"` for the browser's `"popstate"` events.
 
 ### URL matching
 

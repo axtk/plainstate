@@ -131,7 +131,11 @@ export class Route extends URLState<RoutePayloadMap> {
 
       if (element) {
         event.preventDefault();
-        this.navigate(getNavigationOptions(element));
+
+        this.navigate({
+          source: event.type,
+          ...getNavigationOptions(element),
+        });
       }
     });
 

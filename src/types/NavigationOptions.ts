@@ -9,5 +9,5 @@ export type NavigationOptions<Href = string> = {
   /** @default "auto" */
   scroll?: "auto" | "off" | undefined;
   id?: string;
-  source?: "popstate" | undefined;
+  source?: string;
 };
