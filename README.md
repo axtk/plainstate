@@ -8,9 +8,9 @@ This library's core vanilla TS/JS exports:
 
 `State` is a thin data container that allows for data changes and subscriptions to data updates. It plays a central role in general-purpose shared state management, allowing application components to share data without coupling tightly to each other.
 
-`Route` is a variety of `State`, with its data being the URL. Its purpose is interaction with the URL in a SPA fashion, without full-page reloads, via a `window.location`-like API.
+`Route` is a kind of `State`, with its data being the URL. Its purpose is interaction with the URL in a SPA fashion, without full-page reloads, via a `window.location`-like API.
 
-`ActionStatus` is another variety of `State` allowing to separate an action's status (whether it's initial, pending, or encountered an error) from the action itself.
+`ActionStatus` is another kind of `State` allowing to separate an action's execution status from the action itself and the data it returns.
 
 Alongside these core exports, the library exposes a few intermediary objects, all forming the following relation tree:
 
@@ -67,7 +67,7 @@ In this example, a button changes a counter value and an `<output>` element show
 
 ## PersistentState
 
-`PersistentState` is a variety of `State` that syncs its data to a browser storage, like `localStorage` or `sessionStorage`, and restores it on page reload. The way it's used is almost identical to `State`.
+`PersistentState` is a kind of `State` that syncs its data to a browser storage, like `localStorage` or `sessionStorage`, and restores it on page reload. The way it's used is almost identical to `State`.
 
 ```diff
 - import { State } from "plainstate";
@@ -283,7 +283,7 @@ Effectively, the navigation event handlers act like routing middleware.
 
 ## ActionStatus
 
-`ActionStatus` is a variety of `State` representing an action's status, whether it's initial, pending, or encountered an error. It allows to separate the status from the action and to subscribe to the action's status without coupling tightly to the code running the action.
+`ActionStatus` is a kind of `State` representing an action's execution status, indicating whether it's initial, pending, or an error. It allows to separate the status from the action and to subscribe to the action's status without coupling tightly to the code running the action.
 
 ```js
 import { ActionStatus } from "plainstate";
