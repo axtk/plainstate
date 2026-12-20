@@ -26,7 +26,7 @@ export type ActionStatusOptions = {
   delay?: number;
 };
 
-function isActionStatusOptions(x: unknown): x is (ActionStatusOptions | null) {
+function isActionStatusOptions(x: unknown): x is ActionStatusOptions | null {
   return x === null || typeof x === "object";
 }
 
@@ -45,7 +45,11 @@ function createState(
 
 export type ActionStatusInitOptions = StateOptions;
 
-export type ActionStatusExtendedSource<F extends (...args: never[]) => unknown> = (...args: [...Parameters<F>, (ActionStatusOptions | null)?]) => ReturnType<F>
+export type ActionStatusExtendedSource<
+  F extends (...args: never[]) => unknown,
+> = (
+  ...args: [...Parameters<F>, (ActionStatusOptions | null)?]
+) => ReturnType<F>;
 
 export class ActionStatus extends State<ActionStatusData> {
   constructor(value?: ActionStatusData, options?: ActionStatusInitOptions) {
@@ -54,7 +58,9 @@ export class ActionStatus extends State<ActionStatusData> {
   reset() {
     this.setValue(createState());
   }
-  setSource<F extends (...args: never[]) => unknown>(action: F): ActionStatusExtendedSource<F> {
+  setSource<F extends (...args: never[]) => unknown>(
+    action: F,
+  ): ActionStatusExtendedSource<F> {
     return (...args) => {
       let lastArg = args.at(-1);
       let originalArgs = args.slice() as Parameters<F>;

@@ -1,4 +1,8 @@
-import { ActionStatus, type ActionStatusData, type ActionStatusExtendedSource } from "../ActionStatus.ts";
+import {
+  ActionStatus,
+  type ActionStatusData,
+  type ActionStatusExtendedSource,
+} from "../ActionStatus.ts";
 import { isState } from "../isState.ts";
 
 export function withActionStatus<F extends (...args: never[]) => unknown>(

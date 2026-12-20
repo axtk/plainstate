@@ -1,4 +1,9 @@
-import { type ActionStatusData, isState, State, withActionStatus } from "../index.ts";
+import {
+  type ActionStatusData,
+  isState,
+  State,
+  withActionStatus,
+} from "../index.ts";
 
 let testIndex = 0;
 
