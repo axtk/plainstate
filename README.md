@@ -334,7 +334,11 @@ An `ActionStatus` instance allows for subscription to its value changes like any
 
 &#x2BC8; [Live demo: Async action status](https://codesandbox.io/p/sandbox/d4lrh5?file=%2Fsrc%2Findex.ts)
 
-⬥ Call `.reset()` on an `ActionStatus` instance to reset its value.
+⬥ By default, `withActionStatus()` creates and returns a new instance of `ActionStatus`, unless a predefined instance of `ActionStatus` is passed as the optional second parameter (in which case the instance from the parameter is used and returned).
+
+⬥ To override the default initial action status properties (`{ initial: true, pending: false }`), pass a custom set of action status properties `{ initial, pending, error }` as the second parameter of `withActionStatus(action, initProps?)`, or as the first parameter of `new ActionStatus(initProps?)`.
+
+⬥ Call `.reset()` on an `ActionStatus` instance to reset its value to `{ initial: true, pending: false }`.
 
 ⬥ Although the typical use case for `ActionStatus` is tracking the status of an async action, both sync and async actions can be used with `ActionStatus`. With sync actions, the `pending` property of the action status never turns `true`.
 
