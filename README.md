@@ -307,7 +307,7 @@ const [fetchList, listStatus] = withActionStatus(async () => {
 });
 ```
 
-An `ActionStatus` instance allows for subscription to its value changes like any other variety of `State`.
+An `ActionStatus` instance allows for subscription to its value changes like any other kind of `State`.
 
 ⬥ In the example below, the loading and error state handling works like a decoupled scaffolding to the happy path scenario inside `renderList()`, while this main scenario remains unaffected.
 
