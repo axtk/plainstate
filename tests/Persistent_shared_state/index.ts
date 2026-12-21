@@ -1,4 +1,4 @@
-import { PersistentState } from "../../src/PersistentState.ts";
+import { PersistentState } from "../../index.ts";
 import "./index.css";
 
 // The value of this state is persisted at the specified key in localStorage.

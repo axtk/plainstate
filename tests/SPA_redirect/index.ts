@@ -1,4 +1,4 @@
-import { Route } from "../../src/Route.ts";
+import { Route } from "../../index.ts";
 import "./index.css";
 
 const route = new Route();

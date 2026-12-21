@@ -1,6 +1,6 @@
 import { createURLBuilder } from "url-shape";
 import { z } from "zod";
-import { Route } from "../../src/Route.ts";
+import { Route } from "../../index.ts";
 import "./index.css";
 
 // Get a typed URL builder `url()` based on a URL schema.

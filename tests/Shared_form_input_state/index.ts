@@ -1,4 +1,4 @@
-import { State } from "../../src/State.ts";
+import { State } from "../../index.ts";
 
 const formState = new State({ username: "" });
 
