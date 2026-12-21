@@ -58,7 +58,7 @@ export class ActionStatus extends State<ActionStatusData> {
   reset() {
     this.setValue(createState());
   }
-  setSource<F extends (...args: never[]) => unknown>(
+  setAction<F extends (...args: never[]) => unknown>(
     action: F,
   ): ActionStatusExtendedSource<F> {
     return (...args) => {

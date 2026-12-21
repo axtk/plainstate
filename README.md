@@ -290,7 +290,7 @@ import { ActionStatus } from "plainstate";
 
 const listStatus = new ActionStatus();
 
-const fetchList = actionStatus.setSource(async () => {
+const fetchList = listStatus.setAction(async () => {
   const res = await fetch("/list");
   return res.json();
 });

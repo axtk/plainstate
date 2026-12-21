@@ -12,7 +12,7 @@ export function withActionStatus<F extends (...args: never[]) => unknown>(
   let resolvedStatus = isState<ActionStatusData>(status)
     ? status
     : new ActionStatus(status);
-  let extendedAction = resolvedStatus.setSource(action);
+  let extendedAction = resolvedStatus.setAction(action);
 
   return [extendedAction, resolvedStatus];
 }
