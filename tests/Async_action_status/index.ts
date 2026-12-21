@@ -19,7 +19,7 @@ async function renderList() {
     container.innerHTML = "";
     container.append(ul);
   } catch {
-    container.innerHTML = "<p>⚠️ Failed to load items.</p>";
+    container.innerHTML = '<p class="error">⚠️ Failed to load items.</p>';
   }
 }
 
