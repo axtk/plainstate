@@ -32,7 +32,8 @@ function initList() {
 }
 
 // The status bar and the list are unaware of each other, but the status bar is
-// still able to display the actual status of the action launched by the list.
+// still able to display the actual status of the action launched by the list
+// without affecting the list's code.
 function initStatus() {
   listStatus.on("set", ({ current: { initial, pending, error } }) => {
     let value = "✔️ OK";
