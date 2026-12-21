@@ -24,11 +24,9 @@ async function renderList() {
 }
 
 function initList() {
-  document
-    .querySelector("button.reload")!
-    .addEventListener("click", async () => {
-      renderList();
-    });
+  document.querySelector("button.reload")!.addEventListener("click", () => {
+    renderList();
+  });
 
   renderList();
 }
