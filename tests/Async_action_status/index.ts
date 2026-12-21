@@ -6,10 +6,10 @@ async function renderList() {
   container.innerHTML = "<p>Loading...</p>";
 
   try {
-    const data = await fetchList();
+    const items = await fetchList();
     const ul = document.createElement("ul");
 
-    for (const { text, color } of data) {
+    for (const { text, color } of items) {
       const li = document.createElement("li");
       li.style.setProperty("--color", color);
       li.innerHTML = `<span class="badge"></span> ${text}`;
