@@ -10,7 +10,7 @@ This library's core vanilla TS/JS exports:
 
 `Route` is a kind of `State`, with its data being the URL. Its purpose is interaction with the URL in a SPA fashion, without full-page reloads, via a `window.location`-like API.
 
-`ActionStatus` is another kind of `State` allowing to separate an action's execution status from the action itself and the data it returns.
+`ActionStatus` is another kind of `State` separating an action's execution status from the action itself and the data it returns.
 
 Alongside these core exports, the library exposes a few intermediary objects, all forming the following relation tree:
 
@@ -283,7 +283,7 @@ Effectively, the navigation event handlers act like routing middleware.
 
 ## ActionStatus
 
-`ActionStatus` is a kind of `State` representing an action's execution status, indicating whether it's initial, pending, or an error. It allows to separate the status from the action and to subscribe to the action's status without coupling tightly to the code running the action.
+`ActionStatus` is a kind of `State` representing an action's execution status, indicating whether it's initial, pending, or an error. It separates the action status from the action and allows for subscription to the action's status without coupling tightly to the code running the action.
 
 ```js
 import { ActionStatus } from "plainstate";
@@ -307,9 +307,7 @@ const [fetchList, listStatus] = withActionStatus(async () => {
 });
 ```
 
-An `ActionStatus` instance allows for subscription to its value changes like any other kind of `State`.
-
-⬥ In the example below, the loading and error state handling works like a decoupled scaffolding to the happy path scenario inside `renderList()`, while this main scenario remains unaffected.
+⬥ In the example below, the loading and error state handling works like a decoupled scaffolding to the happy path scenario outlined inside `renderList()`, while this main scenario remains unaffected.
 
 ```diff
 + import { withActionStatus } from "plainstate";
