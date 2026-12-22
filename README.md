@@ -236,6 +236,8 @@ Enable SPA navigation with regular HTML links inside a specified container (or t
 route.observe(document);
 ```
 
+Pass the optional second parameter `elements`, which can be a selector, an element, or an array thereof, to `route.observe(container, elements?)` in order to specify what should become SPA links in a more targeted fashion. By default, the value of `elements` is all links (`"a, area"`) in the specified `container`. Apart from a specific element, the `container` parameter can be a function that dynamically returns one.
+
 ⬥ Tweak the links' navigation behavior by adding a relevant combination of `href`, `target`, and `data-` attributes corresponding to the [navigation options](#navigation-options) outlined above:
 
 ```html
