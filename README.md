@@ -314,22 +314,22 @@ const [fetchList, listStatus] = withActionStatus(async () => {
 ```diff
 + import { withActionStatus } from "plainstate";
 
-- const fetchList = async () => {
+- async function fetchList() {
 + const [fetchList, listStatus] = withActionStatus(async () => {
     const res = await fetch("/list");
     return res.json();
 - };
 + });
 
-+ listStatus.on("set", ({ current: { initial, pending, error } }) => {
-+   toggleLoadingIndicator(pending);
-+   toggleErrorMessage(error);
-+ });
-
   async function renderList() {
     const listData = await fetchList();
     renderListContent(listData);
   }
+
++ listStatus.on("set", ({ current: { initial, pending, error } }) => {
++   toggleLoadingIndicator(pending);
++   toggleErrorMessage(error);
++ });
 ```
 
 &#x2BC8; [Live demo: Async action status](https://codesandbox.io/p/sandbox/d4lrh5?file=%2Fsrc%2Findex.ts)
