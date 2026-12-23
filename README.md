@@ -309,7 +309,7 @@ const [fetchList, listStatus] = withActionStatus(async () => {
 });
 ```
 
-⬥ In the example below, the loading and error state handling works like a decoupled scaffolding to the happy path scenario outlined inside `renderList()`, while this main scenario remains unaffected.
+⬥ With a subscription to an action status, handling the loading and error states can be added as external scaffolding without affecting the action's code and its main flow (such as rendering requested data):
 
 ```diff
 + import { withActionStatus } from "plainstate";
@@ -332,10 +332,6 @@ const [fetchList, listStatus] = withActionStatus(async () => {
 + });
 ```
 
-&#x2BC8; [Live demo: Async action status](https://codesandbox.io/p/sandbox/d4lrh5?file=%2Fsrc%2Findex.ts)
-
-⬥ With a subscription to an action status, the activity secondary to the main flow can be concisely expressed without affecting the action's code:
-
 ```js
 // Wherever `fetchList()` is launched, render the reload button disabled
 // for the time the fetching is underway.
@@ -343,6 +339,8 @@ listStatus.on("set", ({ current: { pending } }) => {
   document.querySelector("button.reload").toggleAttribute("disabled", pending);
 });
 ```
+
+&#x2BC8; [Live demo: Async action status](https://codesandbox.io/p/sandbox/d4lrh5?file=%2Fsrc%2Findex.ts)
 
 ⬥ By default, `withActionStatus()` creates and returns a new instance of `ActionStatus`, unless a predefined instance of `ActionStatus` is passed as the optional second parameter (in which case the instance from the parameter is used and returned).
 
