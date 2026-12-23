@@ -337,7 +337,7 @@ const [fetchList, listStatus] = withActionStatus(async () => {
 ⬥ With a subscription to an action status, the activity secondary to the main flow can be concisely expressed without affecting the action's code:
 
 ```js
-// Wherever `fetchList` is launched, render the reload button disabled
+// Wherever `fetchList()` is launched, render the reload button disabled
 // for the time the fetching is underway.
 listStatus.on("set", ({ current: { pending } }) => {
   document.querySelector("button.reload").toggleAttribute("disabled", pending);

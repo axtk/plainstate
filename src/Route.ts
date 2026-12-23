@@ -19,11 +19,7 @@ export type ContainerElement = Document | Element | null | undefined;
 export type ElementCollection = (string | Node)[] | HTMLCollection | NodeList;
 
 export type ObservedElement =
-  | string
-  | Node
-  | (string | Node)[]
-  | HTMLCollection
-  | NodeList;
+  string | Node | (string | Node)[] | HTMLCollection | NodeList;
 
 function isElementCollection(x: unknown): x is ElementCollection {
   return (

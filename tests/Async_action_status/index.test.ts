@@ -10,10 +10,14 @@ class Playground {
     await this.page.getByRole("button", { name: "Reload items" }).click();
   }
   async hasActiveReloadButton() {
-    await expect(this.page.getByRole("button", { name: "Reload items" })).toBeEnabled();
+    await expect(
+      this.page.getByRole("button", { name: "Reload items" }),
+    ).toBeEnabled();
   }
   async hasInactiveReloadButton() {
-    await expect(this.page.getByRole("button", { name: "Reload items" })).toBeDisabled();
+    await expect(
+      this.page.getByRole("button", { name: "Reload items" }),
+    ).toBeDisabled();
   }
   async showsLoadingStatus() {
     await expect(
