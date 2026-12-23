@@ -334,6 +334,16 @@ const [fetchList, listStatus] = withActionStatus(async () => {
 
 &#x2BC8; [Live demo: Async action status](https://codesandbox.io/p/sandbox/d4lrh5?file=%2Fsrc%2Findex.ts)
 
+⬥ With a subscription to an action status, the activity secondary to the main flow can be concisely expressed without affecting the action's code:
+
+```js
+// Wherever `fetchList` is launched, render the reload button disabled
+// for the time the fetching is underway.
+listStatus.on("set", ({ current: { pending } }) => {
+  document.querySelector("button.reload").toggleAttribute("disabled", pending);
+});
+```
+
 ⬥ By default, `withActionStatus()` creates and returns a new instance of `ActionStatus`, unless a predefined instance of `ActionStatus` is passed as the optional second parameter (in which case the instance from the parameter is used and returned).
 
 ⬥ To override the default initial action status properties (`{ initial: true, pending: false }`), pass a custom set of action status properties `{ initial, pending, error }` as the second parameter of `withActionStatus(action, initProps?)`, or as the first parameter of `new ActionStatus(initProps?)`.
