@@ -28,6 +28,12 @@ function initList() {
     renderList();
   });
 
+  // Wherever `fetchList()` is launched, render the "Reload items" button
+  // disabled for the time the fetching is underway.
+  listStatus.on("set", ({ current: { pending } }) => {
+    document.querySelector("button.reload")!.toggleAttribute("disabled", pending);
+  });
+
   renderList();
 }
 

@@ -9,6 +9,12 @@ class Playground {
   async reloadItems() {
     await this.page.getByRole("button", { name: "Reload items" }).click();
   }
+  async hasActiveReloadButton() {
+    await expect(this.page.getByRole("button", { name: "Reload items" })).toBeEnabled();
+  }
+  async hasInactiveReloadButton() {
+    await expect(this.page.getByRole("button", { name: "Reload items" })).toBeDisabled();
+  }
   async showsLoadingStatus() {
     await expect(
       this.page.locator("p", { hasText: "Loading..." }),
@@ -40,12 +46,16 @@ test("async action status", async ({ page }) => {
   await page.goto("/");
   await p.showsLoadingStatus();
   await p.showsStatus("⏳ Busy");
+  await p.hasInactiveReloadButton();
   await p.showsItemList();
   await p.showsStatus("✔️ OK");
+  await p.hasActiveReloadButton();
 
   await p.reloadItems();
   await p.showsLoadingStatus();
   await p.showsStatus("⏳ Busy");
+  await p.hasInactiveReloadButton();
   await p.showsItemList();
   await p.showsStatus("✔️ OK");
+  await p.hasActiveReloadButton();
 });
